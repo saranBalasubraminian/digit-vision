@@ -2,6 +2,8 @@
 
 Draw a digit and watch a neural network guess it, live, in your browser.
 
+**[▶ Try it live](https://saranbalasubraminian.github.io/digit-vision/)**
+
 A convolutional neural network trained on MNIST (70,000 handwritten digits) reaches **99.17% accuracy on the 10,000 test digits it never saw during training**. The network runs in plain JavaScript with no libraries: the trained weights are exported from Keras and `web/nn.js` performs the forward pass itself, so you can read exactly how a prediction is made.
 
 ## What you see
