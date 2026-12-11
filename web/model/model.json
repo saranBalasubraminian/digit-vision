@@ -1,0 +1,94 @@
+{
+ "input": [
+  28,
+  28,
+  1
+ ],
+ "layers": [
+  {
+   "type": "conv2d",
+   "activation": "relu",
+   "kernel": {
+    "offset": 0,
+    "shape": [
+     3,
+     3,
+     1,
+     32
+    ]
+   },
+   "bias": {
+    "offset": 288,
+    "shape": [
+     32
+    ]
+   }
+  },
+  {
+   "type": "maxpool",
+   "size": 2
+  },
+  {
+   "type": "conv2d",
+   "activation": "relu",
+   "kernel": {
+    "offset": 320,
+    "shape": [
+     3,
+     3,
+     32,
+     64
+    ]
+   },
+   "bias": {
+    "offset": 18752,
+    "shape": [
+     64
+    ]
+   }
+  },
+  {
+   "type": "maxpool",
+   "size": 2
+  },
+  {
+   "type": "flatten"
+  },
+  {
+   "type": "dense",
+   "activation": "relu",
+   "kernel": {
+    "offset": 18816,
+    "shape": [
+     1600,
+     128
+    ]
+   },
+   "bias": {
+    "offset": 223616,
+    "shape": [
+     128
+    ]
+   }
+  },
+  {
+   "type": "dense",
+   "activation": "softmax",
+   "kernel": {
+    "offset": 223744,
+    "shape": [
+     128,
+     10
+    ]
+   },
+   "bias": {
+    "offset": 225024,
+    "shape": [
+     10
+    ]
+   }
+  }
+ ],
+ "params": 225034,
+ "test_accuracy": 0.9917
+}

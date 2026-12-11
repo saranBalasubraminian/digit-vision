@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digit Vision</title>
+<meta name="description" content="Draw a digit and watch a neural network guess it, live, in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>DIGIT<span>VISION</span></h1>
+    <p>Draw a digit from 0 to 9. A convolutional neural network guesses it as you draw, running entirely in your browser.</p>
+  </header>
+
+  <section class="stage">
+    <div class="pad">
+      <canvas id="pad" width="280" height="280" aria-label="Drawing pad: draw a digit here"></canvas>
+      <div class="hint" id="hint">draw here</div>
+      <div class="controls">
+        <button id="clear" type="button">Clear <kbd>C</kbd></button>
+      </div>
+    </div>
+
+    <div class="readout">
+      <div class="guess">
+        <div class="label">Guess</div>
+        <div class="digit" id="digit">?</div>
+        <div class="conf" id="conf">waiting for ink</div>
+      </div>
+      <ol class="bars" id="bars" aria-label="Confidence for each digit"></ol>
+      <div class="sees">
+        <canvas id="preview" width="28" height="28" aria-label="The 28 by 28 image the network sees"></canvas>
+        <p><b>What the network sees.</b> Your drawing is cropped, shrunk to 20&times;20 and centred in a 28&times;28 grid, the same way the 70,000 training digits were prepared.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="status">Loading model…</footer>
+</main>
+<script src="nn.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
